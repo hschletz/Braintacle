@@ -55,7 +55,7 @@ abstract class AbstractFormTestCase extends TestCase
     {
         /** @var MockObject|TranslatorInterface */
         $translator = $this->createMock('\Laminas\Validator\Translator\TranslatorInterface');
-        $translator->method('translate')->willReturnCallback(array($this, 'translatorMock'));
+        $translator->method('translate')->willReturnCallback($this->translatorMock(...));
         $this->_defaultTranslatorBackup = \Laminas\Validator\AbstractValidator::getDefaultTranslator();
         \Laminas\Validator\AbstractValidator::setDefaultTranslator($translator);
 

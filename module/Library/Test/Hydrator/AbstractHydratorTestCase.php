@@ -28,6 +28,9 @@ use stdClass;
 
 abstract class AbstractHydratorTestCase extends TestCase
 {
+    abstract public static function hydrateProvider();
+    abstract public static function extractProvider();
+
     protected function getHydrator()
     {
         /** @var string */

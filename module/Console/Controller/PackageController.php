@@ -28,6 +28,8 @@ use Braintacle\Legacy\Response;
 
 /**
  * Controller for all package related actions
+ *
+ * @api
  */
 class PackageController extends Controller
 {

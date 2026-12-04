@@ -31,11 +31,16 @@
 
 error_reporting(E_ALL);
 
+if (PHP_SAPI !== 'cli') {
+    exit(1);
+}
+
 if ($_SERVER['argc'] != 3) {
     print "USAGE: encode-inventory-file.php <input file> <output file>\n";
     exit(1);
 }
 
+/** @psalm-suppress TaintedInput */
 $input = file_get_contents($_SERVER['argv'][1]);
 if (!$input) {
     print "Could not read input file\n";
@@ -55,6 +60,7 @@ foreach (str_split($input, 0x8000) as $chunk) {
     $output .= deflate_add($context, $chunk, ZLIB_SYNC_FLUSH);
 }
 
+/** @psalm-suppress TaintedInput */
 if (file_put_contents($_SERVER['argv'][2], $output) !== strlen($output)) {
     print "Could not write output file\n";
     exit(1);

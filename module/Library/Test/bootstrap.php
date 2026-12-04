@@ -37,16 +37,17 @@ date_default_timezone_set('Europe/Berlin');
  * error from a normal EOF). Every other method will cause the calling stream
  * function to fail, allowing testing the error handling in the application.
  */
-class StreamWrapperFail
-{
-    public function stream_open()
-    {
-        return true;
-    }
+stream_wrapper_register(
+    'fail',
+    get_class(new class {
+        public function stream_open()
+        {
+            return true;
+        }
 
-    public function stream_eof()
-    {
-        return false;
-    }
-}
-stream_wrapper_register('fail', 'Library\StreamWrapperFail');
+        public function stream_eof()
+        {
+            return false;
+        }
+    })
+);

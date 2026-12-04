@@ -95,6 +95,8 @@ class SystemTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(3, $messages);
         $this->assertCount(1, $messages['lockValidity']);
@@ -120,6 +122,8 @@ class SystemTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(3, $messages);
         $this->assertCount(1, $messages['lockValidity']);
@@ -145,6 +149,8 @@ class SystemTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(4, $messages);
         $this->assertCount(1, $messages['communicationServerUri']);
@@ -199,6 +205,8 @@ class SystemTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(1, $messages);
         $this->assertCount(1, $messages['communicationServerUri']);
@@ -220,6 +228,8 @@ class SystemTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(1, $messages);
         $this->assertCount(1, $messages['communicationServerUri']);
@@ -241,6 +251,8 @@ class SystemTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(1, $messages);
         $this->assertCount(1, $messages['communicationServerUri']);

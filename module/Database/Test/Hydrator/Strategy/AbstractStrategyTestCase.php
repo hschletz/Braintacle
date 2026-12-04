@@ -24,6 +24,9 @@ namespace Database\Test\Hydrator\Strategy;
 
 abstract class AbstractStrategyTestCase extends \PHPUnit\Framework\TestCase
 {
+    abstract public static function hydrateProvider();
+    abstract public static function extractProvider();
+
     /**
      * Strategy instance
      * @var \Laminas\Hydrator\Strategy\StrategyInterface

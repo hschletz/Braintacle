@@ -26,6 +26,8 @@ use Braintacle\Legacy\Controller;
 
 /**
  * Controller for managing software licenses
+ *
+ * @api
  */
 class LicensesController extends Controller
 {

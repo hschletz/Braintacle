@@ -20,6 +20,7 @@ use Symfony\Component\Console\Tester\ApplicationTester;
 
 #[CoversClass(ToolsApplication::class)]
 #[UsesClass(BuildCommand::class)]
+#[RequiresPhp('>= 8.4')]
 final class ToolsApplicationTest extends TestCase
 {
     private function createApplication(
@@ -30,6 +31,7 @@ final class ToolsApplicationTest extends TestCase
         ?ExportCommand $exportCommand = null,
         ?ImportCommand $importCommand = null,
     ): ToolsApplication {
+        /** @psalm-suppress UndefinedMethod (Test class is skipped for PHP 8.3) */
         $application = new ToolsApplication(
             $appConfig ?? $this->createStub(AppConfig::class),
             $buildCommand ?? (new ReflectionClass(BuildCommand::class))->newLazyGhost($this->initializer(...)),

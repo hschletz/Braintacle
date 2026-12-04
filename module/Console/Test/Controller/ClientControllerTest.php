@@ -55,11 +55,6 @@ class ClientControllerTest extends AbstractControllerTestCase
     protected $_softwareManager;
 
     /**
-     * @var MockObject|Config
-     */
-    protected $_config;
-
-    /**
      * Sample client data
      * @var array[]
      */

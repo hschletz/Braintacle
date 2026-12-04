@@ -29,6 +29,8 @@ use Laminas\Stdlib\ResponseInterface;
 
 /**
  * Controller for managing preferences
+ *
+ * @api
  */
 class PreferencesController extends Controller
 {

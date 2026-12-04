@@ -53,6 +53,7 @@ class SchemaManager
 
     /** @psalm-suppress PossiblyUnusedMethod */
     public function __construct(
+        private AbstractDatabase $database,
         private ContainerInterface $container,
     ) {
         $this->logger = $container->get(LoggerInterface::class);
@@ -72,22 +73,20 @@ class SchemaManager
      */
     public function updateAll($prune)
     {
-        /** @var AbstractDatabase */
-        $nada = $this->container->get(AbstractDatabase::class);
-        $useTransaction = $nada->canUseDdlTransaction();
+        $useTransaction = $this->database->canUseDdlTransaction();
 
         $connection = $this->container->get(Adapter::class)->getDriver()->getConnection();
         if ($useTransaction) {
             $connection->beginTransaction();
         }
         try {
-            $convertedTimestamps = $nada->convertTimestampColumns();
+            $convertedTimestamps = $this->database->convertTimestampColumns();
             if ($convertedTimestamps) {
                 $this->logger->info(
                     sprintf(
                         '%d columns converted to %s.',
                         $convertedTimestamps,
-                        $nada->getNativeDatatype(\Nada\Column\AbstractColumn::TYPE_TIMESTAMP)
+                        $this->database->getNativeDatatype(\Nada\Column\AbstractColumn::TYPE_TIMESTAMP)
                     )
                 );
             }
@@ -116,14 +115,11 @@ class SchemaManager
      */
     public function updateTables($prune)
     {
-        $database = $this->container->get(AbstractDatabase::class);
-
         $glob = new \GlobIterator(Module::getPath('data/Tables') . '/*.json');
         foreach ($glob as $fileinfo) {
             $tableClass = $fileinfo->getBaseName('.json');
             $table = $this->container->get('Database\Table\\' . $tableClass);
             $table->updateSchema($prune);
-            $handledTables[] = $table->table;
         }
         // Views need manual invocation.
         $this->container->get(PackageDownloadInfo::class)->updateSchema();
@@ -136,25 +132,24 @@ class SchemaManager
             $schema = AbstractTable::loadTableDefinition($fileinfo->getPathname());
             $this->setSchema(
                 $schema,
-                $database,
-                AbstractTable::getObsoleteColumns($schema, $database),
+                $this->database,
+                AbstractTable::getObsoleteColumns($schema, $this->database),
                 $prune
             );
-            $handledTables[] = $schema['name'];
         }
 
         // SNMP tables have no table class
         $glob = new \GlobIterator(Module::getPath('data/Tables/Snmp') . '/*.json');
         foreach ($glob as $fileinfo) {
             $schema = AbstractTable::loadTableDefinition($fileinfo->getPathname());
-            $obsoleteColumns = AbstractTable::getObsoleteColumns($schema, $database);
+            $obsoleteColumns = AbstractTable::getObsoleteColumns($schema, $this->database);
 
             if ($schema['name'] == 'snmp_accountinfo') {
                 // Preserve columns which were added through the user interface.
                 $preserveColumns = array();
                 // accountinfo_config may not exist yet when populating an empty
                 // database. In that case, there are no obsolete columns.
-                if (in_array('accountinfo_config', $database->getTableNames())) {
+                if (in_array('accountinfo_config', $this->database->getTableNames())) {
                     $customFieldConfig = $this->container->get(CustomFieldConfig::class);
                     $select = $customFieldConfig->getSql()->select();
                     $select->columns(array('id'))
@@ -172,11 +167,10 @@ class SchemaManager
             }
             $this->setSchema(
                 $schema,
-                $database,
+                $this->database,
                 $obsoleteColumns,
                 $prune
             );
-            $handledTables[] = $schema['name'];
         }
     }
 

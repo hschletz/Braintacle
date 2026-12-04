@@ -31,6 +31,8 @@ use Symfony\Component\Filesystem\Filesystem;
 
 /**
  * Base class for table objects
+ *
+ * @template THydrator of HydratorInterface = HydratorInterface
  */
 abstract class AbstractTable extends \Laminas\Db\TableGateway\AbstractTableGateway
 {
@@ -38,6 +40,7 @@ abstract class AbstractTable extends \Laminas\Db\TableGateway\AbstractTableGatew
 
     /**
      * Hydrator
+     * @var THydrator
      */
     protected HydratorInterface $_hydrator;
 
@@ -80,7 +83,7 @@ abstract class AbstractTable extends \Laminas\Db\TableGateway\AbstractTableGatew
     /**
      * Get hydrator suitable for bridging with model
      *
-     * @return \Laminas\Hydrator\AbstractHydrator|null
+     * @return THydrator
      */
     public function getHydrator()
     {
@@ -151,6 +154,7 @@ abstract class AbstractTable extends \Laminas\Db\TableGateway\AbstractTableGatew
      */
     protected function setSchema($schema, $database, $prune)
     {
+        /** @psalm-suppress UnnecessaryVarAnnotation */
         /** @var SchemaManager */
         $schemaManager = $this->container->get(SchemaManager::class);
         $schemaManager->setSchema(

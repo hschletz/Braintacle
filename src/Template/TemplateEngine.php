@@ -46,12 +46,14 @@ class TemplateEngine
             string $errstr,
             string $errfile = '',
             int $errline = 0,
-        ) {
+        ): bool {
             // If the error suppression operator is used, error_reporting() returns this value.
             $suppressed = E_ERROR | E_CORE_ERROR | E_COMPILE_ERROR | E_USER_ERROR | E_RECOVERABLE_ERROR | E_PARSE;
             if (error_reporting() != $suppressed) {
                 throw new ErrorException($errstr, 0, $errno, $errfile, $errline);
             }
+
+            return false;
         });
 
         // Error suppression detection may fail if some bits are unset,

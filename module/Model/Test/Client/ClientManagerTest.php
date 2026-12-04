@@ -1232,7 +1232,7 @@ class ClientManagerTest extends AbstractTestCase
             [CustomFieldManager::class, $customFieldManager],
         ]);
 
-        $model = new ClientManager($serviceLocator);
+        $model = new ClientManager($clients, $serviceLocator);
 
         // The mock object has a unique class name which survives the clone
         // operation and can be used to check that the result set prototype was
@@ -1306,7 +1306,7 @@ class ClientManagerTest extends AbstractTestCase
             [Clients::class, $clients],
         ]);
 
-        $model = new ClientManager($serviceLocator);
+        $model = new ClientManager($clients, $serviceLocator);
         $model->getClients(array('Id'), 'Id', 'asc', 'Software.Name', 'name2', null, null, true, $distinct);
         $this->assertEquals($expected, $result);
     }
@@ -1379,6 +1379,8 @@ class ClientManagerTest extends AbstractTestCase
         $this->expectException($exceptionType);
         $this->expectExceptionMessage($message);
 
+        $clientsTable = static::$serviceManager->get(Clients::class);
+
         $customFieldManager = $this->createMock('Model\Client\CustomFieldManager');
         $customFieldManager->method('getFields')->willReturn(
             array(
@@ -1390,11 +1392,11 @@ class ClientManagerTest extends AbstractTestCase
         $serviceLocator->method('get')->willReturnMap([
             [Adapter::class, static::$serviceManager->get(Adapter::class)],
             [AbstractDatabase::class, static::$serviceManager->get(AbstractDatabase::class)],
-            [Clients::class, static::$serviceManager->get(Clients::class)],
+            [Clients::class, $clientsTable],
             [CustomFieldManager::class, $customFieldManager],
         ]);
 
-        $model = new ClientManager($serviceLocator);
+        $model = new ClientManager($clientsTable, $serviceLocator);
         $model->getClients(array('Id'), $order, 'asc', $filter, '2015-08-17', $operator, true);
     }
 

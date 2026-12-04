@@ -22,10 +22,9 @@
 
 namespace Database\Table;
 
+use Database\AbstractTable;
 use Database\Hydrator\Clients as ClientsHydrator;
 use Model\Client\Client;
-use Nada\Database\AbstractDatabase;
-use Psr\Log\LoggerInterface;
 
 /**
  * "clients" view
@@ -33,6 +32,8 @@ use Psr\Log\LoggerInterface;
  * This view provides all clients and should be used for any SELECT queries on
  * clients. It contains data from the "ClientsAndGroups" and "ClientSystemInfo"
  * tables, excluding group entries, Windows-specific data and useless columns.
+ *
+ * @extends AbstractTable<ClientsHydrator>
  */
 class Clients extends \Database\AbstractTable
 {

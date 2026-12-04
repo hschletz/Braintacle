@@ -111,6 +111,7 @@ class DefaultPlugin
      * client with given ID.
      *
      * @param array $filters Filter specifications
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function where($filters)
     {

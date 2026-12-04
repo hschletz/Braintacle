@@ -28,6 +28,8 @@ use Braintacle\Legacy\Response;
 
 /**
  * Controller for subnets and IP discovery
+ *
+ * @api
  */
 class NetworkController extends Controller
 {

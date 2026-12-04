@@ -113,6 +113,7 @@ class Filesystems implements \Laminas\Hydrator\HydratorInterface
      * @param string $name
      * @return string
      * @throws \DomainException if $name cannot be hydrated
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function hydrateName($name)
     {
@@ -129,6 +130,7 @@ class Filesystems implements \Laminas\Hydrator\HydratorInterface
      * @param string $name
      * @return string
      * @throws \DomainException if $name cannot be extracted
+     * @psalm-suppress PossiblyUnusedMethod
      */
     public function extractName($name)
     {

@@ -29,6 +29,8 @@ use Laminas\Authentication\AuthenticationServiceInterface;
 
 /**
  * Controller for managing Braintacle user accounts
+ *
+ * @api
  */
 class AccountsController extends Controller
 {

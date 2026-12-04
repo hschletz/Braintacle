@@ -25,7 +25,9 @@ namespace Model\Client;
 use Braintacle\Group\Group;
 use Database\Table\Clients;
 use Database\Table\WindowsInstallations;
+use Iterator;
 use Laminas\Db\Adapter\Adapter;
+use Laminas\Db\ResultSet\AbstractResultSet;
 use Laminas\Db\Sql\Select;
 use Laminas\Db\Sql\Predicate;
 use Laminas\Db\Sql\Sql;
@@ -38,10 +40,15 @@ use Psr\Container\ContainerInterface;
  */
 class ClientManager
 {
-    public function __construct(private ContainerInterface $container) {}
+    public function __construct(
+        private Clients $clientsTable,
+        private ContainerInterface $container,
+    ) {}
 
     /**
      * Return clients matching criteria
+     *
+     * @template T of bool
      *
      * @param array $properties Properties to be returned. If empty or null, return all properties.
      * @param string $order Property to sort by
@@ -52,8 +59,8 @@ class ClientManager
      * @param bool|array $invert Invert query results (return clients not matching criteria)
      * @param bool $addSearchColumns Add columns with search criteria (default), otherwise only columns from $properties
      * @param bool $distinct Force distinct results.
-     * @param bool $query Perform query and return result set (default), return \Laminas\Db\Sql\Select object otherwise.
-     * @return \Laminas\Db\ResultSet\AbstractResultSet|\Laminas\Db\Sql\Select Query result or Query object
+     * @param T $query Perform query and return result set (default), return \Laminas\Db\Sql\Select object otherwise.
+     * @return (T is true ? (Iterator<Client> & AbstractResultSet) : Select) Query result or Query object
      * @throws \InvalidArgumentException if a filter or order column is invalid
      * @throws \LogicException if $invertResult is not supported by a filter or type of custom field is not supported
      */
@@ -69,8 +76,7 @@ class ClientManager
         $distinct = false,
         $query = true
     ) {
-        $clients = $this->container->get(Clients::class);
-        $map = $clients->getHydrator()->getExtractorMap();
+        $map = $this->clientsTable->getHydrator()->getExtractorMap();
 
         $fromClients = array();
         if (empty($properties)) {
@@ -361,7 +367,8 @@ class ClientManager
         }
 
         if ($query) {
-            $resultSet = clone $clients->getResultSetPrototype();
+            /** @var Iterator<Client> & AbstractResultSet */
+            $resultSet = clone $this->clientsTable->getResultSetPrototype();
             $resultSet->initialize($sql->prepareStatementForSqlObject($select)->execute());
             return $resultSet;
         } else {

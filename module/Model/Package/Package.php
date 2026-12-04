@@ -66,12 +66,12 @@ namespace Model\Package;
  */
 class Package extends \Model\AbstractModel
 {
-    public function exchangeArray($input): array
+    public function exchangeArray($array): array
     {
-        if (isset($input['Id'])) {
+        if (isset($array['Id'])) {
             // Add Timestamp property
-            $input['Timestamp'] = new \DateTime("@$input[Id]");
+            $array['Timestamp'] = new \DateTime("@$array[Id]");
         }
-        return parent::exchangeArray($input);
+        return parent::exchangeArray($array);
     }
 }

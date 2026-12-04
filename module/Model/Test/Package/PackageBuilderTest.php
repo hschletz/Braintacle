@@ -38,11 +38,6 @@ use ZipArchive;
 
 final class PackageBuilderTest extends TestCase
 {
-    public function getDataSet()
-    {
-        return new \PHPUnit\DbUnit\DataSet\DefaultDataSet();
-    }
-
     public function testCheckNameOk()
     {
         $packageManager = $this->createMock(PackageManager::class);

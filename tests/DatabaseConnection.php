@@ -92,7 +92,7 @@ final class DatabaseConnection
      *
      * This can only be called from a callback passed to with().
      *
-     * @param iterable<list> $rows
+     * @param iterable<mixed[]> $rows
      */
     public static function initializeTable(string $table, array $columns, iterable $rows): void
     {

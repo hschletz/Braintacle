@@ -37,18 +37,16 @@
             <errorLevel type="suppress">
                 <!-- Controller actions are never referenced directly. -->
                 <directory name="module/Console/Controller" />
-                <!-- Test methods are never referenced directly. -->
-                <directory name="module/*/Test" />
-                <directory name="tests" />
+                <!-- Table classes are referenced through an opaque mechanism. -->
+                <directory name="module/Database/Table" />
             </errorLevel>
         </PossiblyUnusedMethod>
         <UnusedClass>
             <errorLevel type="suppress">
                 <!-- Controller classes are never referenced directly. -->
                 <directory name="module/Console/Controller" />
-                <!-- Test classes are never referenced directly. -->
-                <directory name="module/*/Test" />
-                <directory name="tests" />
+                <!-- Item classes are referenced through an opaque mechanism. -->
+                <directory name="module/Model/Client/Item" />
                 <!-- Migration classes are never referenced directly. -->
                 <directory name="src/Database/Migrations" />
             </errorLevel>

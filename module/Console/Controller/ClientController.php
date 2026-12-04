@@ -31,6 +31,8 @@ use Laminas\Stdlib\ResponseInterface;
 
 /**
  * Controller for all client-related actions.
+ *
+ * @api
  */
 class ClientController extends Controller
 {

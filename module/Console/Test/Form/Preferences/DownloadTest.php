@@ -103,6 +103,8 @@ class DownloadTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(4, $messages);
         $this->assertCount(1, $messages['downloadPeriodDelay']);
@@ -131,6 +133,8 @@ class DownloadTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(4, $messages);
         $this->assertCount(1, $messages['downloadPeriodDelay']);
@@ -159,6 +163,8 @@ class DownloadTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(7, $messages);
         $this->assertCount(1, $messages['packagePath']);
@@ -225,6 +231,8 @@ class DownloadTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(1, $messages);
         $this->assertCount(1, $messages['packagePath']);
@@ -268,6 +276,8 @@ class DownloadTest extends AbstractFormTestCase
         $this->_form->setValidationGroup(['Preferences']);
         $this->_form->setData(array('Preferences' => $preferences));
         $this->assertFalse($this->_form->isValid());
+
+        /** @var string[][] */
         $messages = $this->_form->getMessages()['Preferences'];
         $this->assertCount(2, $messages);
         $this->assertCount(1, $messages['packageBaseUriHttp']);
